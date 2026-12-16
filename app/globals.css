@@ -2,79 +2,262 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+  Fancy Printing Press: clean white.
+  White page, Apple's soft grey for picture tiles, near-black text,
+  the logo's navy only on actions. Raw values live only in :root.
+*/
 @layer base {
-  /* THIS LINE ENABLES SMOOTH SCROLLING SITE-WIDE */
-  html {
-    @apply scroll-smooth;
-  }
-
-  /* PALETTE 7: Classic & Academic (Oxford Blue, Ivory & Crimson Red) */
   :root {
-    --background: 48 33% 96%;        /* Soft Ivory */
-    --foreground: 217 33% 20%;       /* Dark Oxford Blue */
-    --card: 255 100% 100%;             /* White */
-    --card-foreground: 217 33% 20%;  /* Dark Oxford Blue */
-    --popover: 255 100% 100%;
-    --popover-foreground: 217 33% 20%;
-    --primary: 217 33% 25%;           /* Oxford Blue (for headers) */
-    --primary-foreground: 255 100% 100%;
-    --secondary: 210 20% 70%;        /* Muted Blue-Gray (for highlights) */
-    --secondary-foreground: 217 33% 20%;
-    --muted: 210 30% 95%;             /* Light Blue-Gray */
-    --muted-foreground: 217 15% 50%;
-    --accent: 345 75% 45%;            /* Deep Crimson Red (for CTAs) */
-    --accent-foreground: 255 100% 100%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-    --border: 210 20% 88%;
-    --input: 210 20% 88%;
-    --ring: 345 75% 45%;              /* Ring color matches accent */
-    --radius: 0.5rem;
-  }
-}
+    /* shadcn bridge (HSL channels) for components/ui */
+    --background: 0 0% 100%;
+    --foreground: 240 3% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 3% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 3% 12%;
+    --primary: 203 97% 12%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 11% 96%;
+    --secondary-foreground: 240 3% 12%;
+    --muted: 240 11% 96%;
+    --muted-foreground: 240 2% 44%;
+    --accent: 240 11% 96%;
+    --accent-foreground: 240 3% 12%;
+    --destructive: 0 75% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 5% 84%;
+    --input: 240 5% 84%;
+    --ring: 203 97% 12%;
+    --radius: 12px;
 
-@layer base {
+    /* Colour as RGB channels, so Tailwind can apply opacity. */
+    --rgb-white: 255 255 255;
+    --rgb-page: 255 255 255;
+    --rgb-link: 1 39 62;
+    --rgb-grey: 245 245 247;
+    --rgb-grey-2: 232 232 237;
+    --rgb-line: 210 210 215;
+    --rgb-ink: 29 29 31;
+    --rgb-sub: 110 110 115;
+    --rgb-navy: 1 39 62;
+    --rgb-navy-hover: 12 58 88;
+    --rgb-red: 196 30 58;
+    --rgb-brand: 1 39 62; /* logo navy, fixed in both themes */
+    --rgb-brand-2: 8 52 80;
+    --rgb-gold: 216 200 108; /* the logo's gold script */
+    --rgb-gold-deep: 168 136 44;
+    --rgb-whatsapp: 37 211 102;
+
+    /* Shape */
+    --r-tile: 28px;
+    --r-card: 20px;
+    --r-input: 12px;
+    --r-pill: 980px;
+
+    /* Type */
+    --text-body: 17px;
+    --track-tight: -0.022em;
+    --track-head: -0.015em;
+
+    /* Motion */
+    --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --t-fast: 200ms;
+    --t-mid: 400ms;
+    --t-slow: 900ms;
+    --d1: 100ms;
+    --d2: 200ms;
+    --d3: 300ms;
+    --d4: 450ms;
+    --rise: 18px;
+
+    /* Layout */
+    --header-h: 64px;
+    --wrap: 1200px;
+    --shadow-float: 0 10px 30px -12px rgb(0 0 0 / 0.25);
+    --shadow-sheet: 0 24px 80px -20px rgb(0 0 0 / 0.3);
+    --focus-w: 2px;
+    --focus-off: 3px;
+    --focus-halo: 4px;
+    color-scheme: light;
+  }
+
+  /* Dark: Apple's black page, graphite tiles, a lighter navy so actions stay visible. */
+  .dark {
+    color-scheme: dark;
+    --background: 0 0% 0%;
+    --foreground: 240 11% 96%;
+    --card: 240 3% 11%;
+    --card-foreground: 240 11% 96%;
+    --popover: 240 3% 11%;
+    --popover-foreground: 240 11% 96%;
+    --secondary: 240 3% 11%;
+    --secondary-foreground: 240 11% 96%;
+    --muted: 240 3% 11%;
+    --muted-foreground: 240 2% 60%;
+    --accent: 240 3% 17%;
+    --accent-foreground: 240 11% 96%;
+    --border: 240 2% 22%;
+    --input: 240 2% 22%;
+
+    --rgb-page: 0 0 0;
+    --rgb-grey: 28 28 30;
+    --rgb-grey-2: 44 44 46;
+    --rgb-line: 56 56 58;
+    --rgb-ink: 245 245 247;
+    --rgb-sub: 152 152 157;
+    --rgb-navy: 36 96 146;
+    --rgb-navy-hover: 48 114 168;
+    --rgb-link: 110 170 224;
+    --rgb-red: 255 105 97;
+    --shadow-float: 0 10px 30px -12px rgb(0 0 0 / 0.8);
+    --shadow-sheet: 0 24px 80px -20px rgb(0 0 0 / 0.9);
+  }
+
   * {
-    @apply border-border;
+    @apply border-line;
   }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-h);
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
-    @apply bg-background text-foreground font-serif;
+    @apply bg-page font-sans text-ink antialiased;
+    font-size: var(--text-body);
+    line-height: 1.47;
   }
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-sans;
+
+  h1, h2, h3 {
+    text-wrap: balance;
+    letter-spacing: var(--track-head);
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: rgb(var(--rgb-navy) / 0.15);
+  }
+
+  :focus-visible {
+    outline: var(--focus-w) solid rgb(var(--rgb-link));
+    outline-offset: var(--focus-off);
   }
 }
 
-@layer utilities {
-  .animate-menu-item-in {
-    animation: menu-item-fade-in 0.5s ease-out forwards;
-    opacity: 0;
+@layer components {
+  .wrap {
+    @apply mx-auto w-full px-5 md:px-8;
+    max-width: var(--wrap);
+  }
+
+  .headline {
+    font-weight: 600;
+    letter-spacing: var(--track-tight);
+    line-height: 1.05;
+  }
+
+  /* One button pair: a navy pill and a text link with a chevron. */
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-pill px-6 text-[1.0625rem] font-medium;
+    transition: background-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn-navy {
+    @apply bg-navy text-white;
+  }
+  .btn-navy:hover {
+    background: rgb(var(--rgb-navy-hover));
+  }
+  .btn-gold {
+    background: rgb(var(--rgb-gold));
+    color: rgb(var(--rgb-brand));
+  }
+  .btn-gold:hover {
+    background: rgb(var(--rgb-gold) / 0.88);
+  }
+  .btn-light {
+    @apply bg-grey text-ink;
+  }
+  .btn-light:hover {
+    background: rgb(var(--rgb-grey-2));
+  }
+
+  .link {
+    @apply inline-flex min-h-11 items-center gap-1 text-[1.0625rem] text-link;
+  }
+  .link:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .tile {
+    @apply relative overflow-hidden rounded-tile bg-grey;
+  }
+
+  .field {
+    @apply w-full rounded-input border border-line bg-page px-4 text-[1.0625rem] text-ink;
+    transition: border-color var(--t-fast) var(--ease), box-shadow var(--t-fast) var(--ease);
+  }
+  .field::placeholder {
+    color: rgb(var(--rgb-sub) / 0.7);
+  }
+  .field:hover {
+    border-color: rgb(var(--rgb-sub) / 0.6);
+  }
+  .field:focus {
+    outline: none;
+    border-color: rgb(var(--rgb-link));
+    box-shadow: 0 0 0 var(--focus-halo) rgb(var(--rgb-link) / 0.18);
   }
 }
 
-@keyframes menu-item-fade-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* Entrance: once on load, gentle. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(var(--rise)); }
+  to { opacity: 1; transform: none; }
+}
+.enter { animation: rise var(--t-slow) var(--ease-out) both; }
+.d1 { animation-delay: var(--d1); }
+.d2 { animation-delay: var(--d2); }
+.d3 { animation-delay: var(--d3); }
+.d4 { animation-delay: var(--d4); }
+
+/* Pictures zoom a touch inside their frame on hover. */
+.zoom img {
+  transition: transform var(--t-slow) var(--ease-out);
+}
+.group:hover .zoom img {
+  transform: scale(1.03);
 }
 
-@keyframes fade-in-up {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.map {
+  filter: grayscale(1);
+  transition: filter var(--t-mid) var(--ease);
+}
+.map:hover {
+  filter: none;
+}
+.dark .map {
+  filter: grayscale(1) invert(0.92) contrast(0.9);
+}
+.dark .map:hover {
+  filter: invert(0.92) hue-rotate(180deg);
 }
 
-.animate-fade-in-up {
-  opacity: 0;
-  animation: fade-in-up 0.6s ease-out forwards;
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important; /* ds-allow-hardcode: reduced-motion reset */
+    animation-delay: 0ms !important; /* ds-allow-hardcode: reduced-motion reset */
+    transition-duration: 0.01ms !important; /* ds-allow-hardcode: reduced-motion reset */
+    scroll-behavior: auto !important;
+  }
 }
