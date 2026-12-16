@@ -84,35 +84,37 @@
   }
 
   /* Dark: Apple's black page, graphite tiles, a lighter navy so actions stay visible. */
+  /* Dark: a navy night taken from the logo, not black; gold carries every action. */
   .dark {
     color-scheme: dark;
-    --background: 0 0% 0%;
-    --foreground: 240 11% 96%;
-    --card: 240 3% 11%;
-    --card-foreground: 240 11% 96%;
-    --popover: 240 3% 11%;
-    --popover-foreground: 240 11% 96%;
-    --secondary: 240 3% 11%;
-    --secondary-foreground: 240 11% 96%;
-    --muted: 240 3% 11%;
-    --muted-foreground: 240 2% 60%;
-    --accent: 240 3% 17%;
-    --accent-foreground: 240 11% 96%;
-    --border: 240 2% 22%;
-    --input: 240 2% 22%;
+    --background: 210 59% 7%;
+    --foreground: 210 30% 95%;
+    --card: 209 45% 11%;
+    --card-foreground: 210 30% 95%;
+    --popover: 209 45% 11%;
+    --popover-foreground: 210 30% 95%;
+    --secondary: 209 45% 11%;
+    --secondary-foreground: 210 30% 95%;
+    --muted: 209 45% 11%;
+    --muted-foreground: 210 14% 64%;
+    --accent: 209 38% 16%;
+    --accent-foreground: 210 30% 95%;
+    --border: 210 34% 20%;
+    --input: 210 34% 20%;
 
-    --rgb-page: 0 0 0;
-    --rgb-grey: 28 28 30;
-    --rgb-grey-2: 44 44 46;
-    --rgb-line: 56 56 58;
-    --rgb-ink: 245 245 247;
-    --rgb-sub: 152 152 157;
-    --rgb-navy: 36 96 146;
-    --rgb-navy-hover: 48 114 168;
-    --rgb-link: 110 170 224;
-    --rgb-red: 255 105 97;
-    --shadow-float: 0 10px 30px -12px rgb(0 0 0 / 0.8);
-    --shadow-sheet: 0 24px 80px -20px rgb(0 0 0 / 0.9);
+    --rgb-page: 7 17 27;
+    --rgb-grey: 14 28 41;
+    --rgb-grey-2: 22 40 56;
+    --rgb-line: 33 54 74;
+    --rgb-ink: 238 242 246;
+    --rgb-sub: 150 166 182;
+    --rgb-navy: 216 200 108;
+    --rgb-navy-hover: 228 214 132;
+    --rgb-link: 228 212 140;
+    --rgb-gold-deep: 216 200 108;
+    --rgb-red: 255 120 110;
+    --shadow-float: 0 12px 32px -12px rgb(0 0 0 / 0.7);
+    --shadow-sheet: 0 24px 80px -20px rgb(0 0 0 / 0.85);
   }
 
   * {
@@ -245,6 +247,14 @@
 }
 .map:hover {
   filter: none;
+}
+/* Dark: navy text on gold actions, and photos softened so they do not glare. */
+.dark .btn-navy {
+  color: rgb(var(--rgb-brand));
+}
+.dark .tile img,
+.dark .zoom img {
+  filter: brightness(0.86) saturate(0.95);
 }
 .dark .map {
   filter: grayscale(1) invert(0.92) contrast(0.9);

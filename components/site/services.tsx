@@ -42,7 +42,7 @@ export default function Services() {
                   <span className="text-[0.9375rem] text-sub">{service.subServices.length} options</span>
                   <span
                     aria-hidden="true"
-                    className="grid h-8 w-8 place-items-center rounded-pill bg-ink text-page transition-colors duration-200 group-hover:bg-navy group-hover:text-white"
+                    className="grid h-8 w-8 place-items-center rounded-pill bg-ink text-page transition-colors duration-200 group-hover:bg-navy group-hover:text-white dark:group-hover:text-brand"
                   >
                     <Plus className="h-4 w-4" />
                   </span>
